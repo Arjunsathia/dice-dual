@@ -1,0 +1,216 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  font-weight: 400;
+  height: 100vh;
+  color: #333;
+  background-image: linear-gradient(to top left, #753682 0%, #bf2e34 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+main {
+  position: relative;
+  width: 100%;
+  max-width: 100rem;
+  height: auto;
+  min-height: 60rem;
+  background-color: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 3rem 5rem rgba(0, 0, 0, 0.25);
+  border-radius: 1.2rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+}
+
+.player {
+  flex: 1;
+  padding: 6rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.5s ease-in-out;
+}
+
+.name {
+  font-size: 3rem;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.score {
+  font-size: 7rem;
+  color: #c7365f;
+  margin-bottom: auto;
+}
+
+.player--active {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+.player--active .name {
+  font-weight: 700;
+}
+.player--active .score {
+  font-weight: 500;
+}
+
+.current {
+  background-color: #c7365f;
+  opacity: 0.9;
+  border-radius: 1rem;
+  color: #fff;
+  width: 70%;
+  padding: 1.5rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.current-label {
+  text-transform: uppercase;
+  margin-bottom: 0.7rem;
+  font-size: 1.5rem;
+  color: #eee;
+}
+
+.current-score {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.dice {
+  position: absolute;
+  left: 50%;
+  top: 16rem;
+  transform: translateX(-50%);
+  height: 9rem;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.2);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #333;
+  border: none;
+  font-family: inherit;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+  background-color: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(5px);
+  padding: 0.8rem 2.5rem;
+  border-radius: 2rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.btn--new {
+  top: 3rem;
+}
+.btn--roll {
+  top: 40rem;
+}
+.btn--hold {
+  top: 47rem;
+}
+
+.btn:active {
+  transform: translate(-50%, 3px);
+}
+
+.player--winner {
+  background-color: #222;
+  color: #fff;
+}
+.player--winner .name {
+  color: #c7365f;
+  font-weight: 700;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .btn:active {
+    transform: translateY(3px);
+  }
+
+  .player {
+    padding: 3rem 2rem;
+  }
+
+  .name {
+    font-size: 2.5rem;
+  }
+
+  .score {
+    font-size: 5rem;
+  }
+
+  .current {
+    width: 90%;
+    padding: 1.2rem;
+  }
+
+  .dice {
+    position: static;
+    margin: 2rem auto;
+    transform: none;
+    height: 7rem;
+  }
+
+  .btn {
+    position: static;
+    transform: none;
+    margin: 1rem auto;
+    display: block;
+    width: 80%;
+  }
+}
+
+@media (max-width: 480px) {
+  .name {
+    font-size: 2rem;
+  }
+
+  .score {
+    font-size: 4rem;
+  }
+
+  .current-score {
+    font-size: 2rem;
+  }
+
+  .btn {
+    font-size: 1.4rem;
+    padding: 0.8rem 1.6rem;
+  }
+}
