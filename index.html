@@ -4,33 +4,66 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css" />
-    <title>Dice Dual</title>
+    <title>Dice Dual - Epic Gaming Experience</title>
+    <meta name="description" content="Experience the ultimate dice battle! Roll, hold, and conquer in this premium two-player dice game.">
   </head>
   <body>
-    <main>
+    <!-- Main Game Container -->
+    <main class="game-wrapper">
+      <!-- Player 1 -->
       <section class="player player--0 player--active">
-        <h2 class="name" id="name--0">Player 1</h2>
-        <p class="score" id="score--0">43</p>
+        <div class="player-main-info">
+          <h2 class="name" id="name--0">Player 1</h2>
+          <p class="score" id="score--0">0</p>
+        </div>
         <div class="current">
           <p class="current-label">Current</p>
           <p class="current-score" id="current--0">0</p>
         </div>
       </section>
+
+      <!-- Player 2 -->
       <section class="player player--1">
-        <h2 class="name" id="name--1">Player 2</h2>
-        <p class="score" id="score--1">24</p>
+        <div class="player-main-info">
+          <h2 class="name" id="name--1">Player 2</h2>
+          <p class="score" id="score--1">0</p>
+        </div>
         <div class="current">
           <p class="current-label">Current</p>
           <p class="current-score" id="current--1">0</p>
         </div>
       </section>
 
-      <img src="dice-5.png" alt="Playing dice" class="dice" />
-      <button class="btn btn--new">🔄 New game</button>
-      <button class="btn btn--roll">🎲 Roll dice</button>
-      <button class="btn btn--hold">📥 Hold</button>
+      <!-- Game Controls (Centered Overlay) -->
+      <div class="controls-container">
+        <img src="dice-5.png" alt="Playing dice" class="dice hidden" />
+        
+        <div class="btn-group">
+          <button class="btn btn--roll">
+            <span class="btn-icon">🎲</span> Roll
+          </button>
+          <button class="btn btn--hold">
+            <span class="btn-icon">�</span> Hold
+          </button>
+        </div>
+        
+        <button class="btn btn--new">🔄 New Game</button>
+      </div>
+      
+      <!-- Winner Overlay -->
+      <div class="winner-overlay hidden" id="winnerOverlay">
+        <div class="winner-card">
+          <h2>🏆 Victory!</h2>
+          <p id="winnerMessage">Player 1 Wins</p>
+          <button class="btn btn--reset" onclick="document.querySelector('.btn--new').click()">Play Again</button>
+        </div>
+      </div>
     </main>
+
     <script src="script.js"></script>
   </body>
 </html>
